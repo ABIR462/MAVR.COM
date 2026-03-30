@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useAthleteStore } from '@/store/athlete';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
+import mavrLogo from '@/assets/mavr-logo.png';
 import {
   User, Award, Target, Activity, Calendar, Scale, Ruler,
   ArrowLeft, Edit3, Save, Zap, TrendingUp, Shield
@@ -53,6 +54,7 @@ export default function Profile() {
           <Button variant="mavr-ghost" size="icon" onClick={() => navigate('/dashboard')}>
             <ArrowLeft className="w-4 h-4" />
           </Button>
+          <img src={mavrLogo} alt="MAVR" className="h-6 w-auto" />
           <h1 className="font-display text-xl font-bold">Athlete Profile</h1>
         </header>
 

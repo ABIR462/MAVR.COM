@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { useAthleteStore } from '@/store/athlete';
 import { useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
+import mavrLogo from '@/assets/mavr-logo.png';
 import {
   Dumbbell, UtensilsCrossed, Flame, Droplets, Footprints,
   Target, TrendingUp, Calendar, Award, Heart, Zap, User, LogOut, Pill, Shield
@@ -70,14 +71,7 @@ export default function Dashboard() {
         {/* Sidebar */}
         <aside className="hidden lg:block w-72 min-h-screen sticky top-0 border-r border-border bg-card/50 backdrop-blur-sm p-5 overflow-y-auto">
           <div className="flex items-center gap-2 mb-6">
-            <motion.div
-              animate={{ rotate: [0, 360] }}
-              transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-              className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 flex items-center justify-center"
-            >
-              <Zap className="w-4 h-4 text-primary" />
-            </motion.div>
-            <span className="font-display font-bold text-sm tracking-wider">MAVR</span>
+            <img src={mavrLogo} alt="MAVR" className="h-7 w-auto" />
           </div>
 
           <ProgressionTracker />
@@ -161,6 +155,11 @@ export default function Dashboard() {
               dietPref={profile.dietPreference}
               todayWorkoutDone={!!todayCheckIn.workoutDone}
               todayProteinHit={!!todayCheckIn.proteinHit}
+              sleepHours={profile.sleepHours}
+              waterIntake={profile.waterIntake}
+              stressLevel={profile.stressLevel}
+              trainingAge={profile.trainingAge}
+              workoutFrequency={profile.workoutFrequency}
             />
           </motion.div>
 

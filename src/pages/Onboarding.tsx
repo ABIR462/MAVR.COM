@@ -4,6 +4,7 @@ import { useAthleteStore } from '@/store/athlete';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ChevronLeft, ChevronRight, Check } from 'lucide-react';
+import mavrLogo from '@/assets/mavr-logo.png';
 import type { OnboardingData } from '@/types/athlete';
 import Step1Identity from '@/components/onboarding/Step1Identity';
 import Step2Body from '@/components/onboarding/Step2Body';
@@ -31,9 +32,7 @@ export default function Onboarding() {
   return (
     <div className="min-h-screen mavr-gradient-bg flex flex-col">
       <header className="px-6 py-5 flex items-center justify-between">
-        <h1 className="font-display text-xl font-bold tracking-wider">
-          <span className="text-primary">M</span>AVR
-        </h1>
+        <img src={mavrLogo} alt="MAVR" className="h-7 w-auto" />
         <span className="text-muted-foreground text-sm font-display">Step {step} / {TOTAL_STEPS}</span>
       </header>
 
