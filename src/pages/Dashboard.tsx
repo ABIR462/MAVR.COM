@@ -6,7 +6,6 @@ import {
   Dumbbell, UtensilsCrossed, Flame, Droplets, Footprints,
   Target, TrendingUp, Calendar, Award, Heart, Zap, User, LogOut, Pill, Shield
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import DashboardCard from '@/components/dashboard/DashboardCard';
 import ProgressRing from '@/components/dashboard/ProgressRing';
 import ChecklistSection from '@/components/dashboard/ChecklistSection';
@@ -16,6 +15,8 @@ import ProgressionTracker from '@/components/dashboard/ProgressionTracker';
 import SupplementsRecommendation from '@/components/dashboard/SupplementsRecommendation';
 import ProAthleteSection from '@/components/dashboard/ProAthleteSection';
 import AnimatedIcon from '@/components/dashboard/AnimatedIcon';
+import AiInsights from '@/components/dashboard/AiInsights';
+import MobileNav from '@/components/dashboard/MobileNav';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -46,38 +47,27 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen mavr-gradient-bg">
-      {/* Animated grid background */}
+      {/* Animated grid */}
       <div className="fixed inset-0 pointer-events-none opacity-[0.03]" style={{
         backgroundImage: `linear-gradient(hsl(var(--primary)/0.4) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)/0.4) 1px, transparent 1px)`,
         backgroundSize: '40px 40px',
       }} />
 
-      {/* Floating particles effect */}
+      {/* Floating particles */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden">
         {[...Array(6)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 rounded-full bg-primary/20"
-            animate={{
-              y: [0, -200, 0],
-              x: [0, Math.sin(i) * 50, 0],
-              opacity: [0, 0.6, 0],
-            }}
-            transition={{
-              duration: 6 + i * 2,
-              repeat: Infinity,
-              delay: i * 1.5,
-            }}
-            style={{
-              left: `${15 + i * 15}%`,
-              top: `${60 + i * 5}%`,
-            }}
+            animate={{ y: [0, -200, 0], x: [0, Math.sin(i) * 50, 0], opacity: [0, 0.6, 0] }}
+            transition={{ duration: 6 + i * 2, repeat: Infinity, delay: i * 1.5 }}
+            style={{ left: `${15 + i * 15}%`, top: `${60 + i * 5}%` }}
           />
         ))}
       </div>
 
       <div className="relative z-10 flex">
-        {/* Sidebar - Progression Tracker */}
+        {/* Sidebar */}
         <aside className="hidden lg:block w-72 min-h-screen sticky top-0 border-r border-border bg-card/50 backdrop-blur-sm p-5 overflow-y-auto">
           <div className="flex items-center gap-2 mb-6">
             <motion.div
@@ -92,7 +82,6 @@ export default function Dashboard() {
 
           <ProgressionTracker />
 
-          {/* Quick Nav */}
           <div className="mt-6 space-y-1">
             <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-display mb-2">Quick Access</p>
             {[
@@ -113,10 +102,10 @@ export default function Dashboard() {
           </div>
         </aside>
 
-        {/* Main Content */}
+        {/* Main */}
         <main className="flex-1 max-w-4xl mx-auto px-4 pb-8">
           {/* Header */}
-          <header className="flex items-center justify-between py-5">
+          <header className="flex items-center justify-between py-5 relative">
             <div className="flex items-center gap-3">
               <motion.div
                 whileHover={{ scale: 1.1, rotate: 5 }}
@@ -131,8 +120,11 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <AnimatedIcon icon={User} animation="glow" size={16} onClick={() => navigate('/profile')} className="w-9 h-9 rounded-lg border border-border hover:border-primary/30 transition-colors" />
-              <AnimatedIcon icon={LogOut} animation="glow" size={16} onClick={() => { useAthleteStore.setState({ isOnboarded: false }); navigate('/'); }} className="w-9 h-9 rounded-lg border border-border hover:border-destructive/30 transition-colors" />
+              <div className="hidden lg:flex items-center gap-2">
+                <AnimatedIcon icon={User} animation="glow" size={16} onClick={() => navigate('/profile')} className="w-9 h-9 rounded-lg border border-border hover:border-primary/30 transition-colors" />
+                <AnimatedIcon icon={LogOut} animation="glow" size={16} onClick={() => { useAthleteStore.setState({ isOnboarded: false }); navigate('/'); }} className="w-9 h-9 rounded-lg border border-border hover:border-destructive/30 transition-colors" />
+              </div>
+              <MobileNav />
             </div>
           </header>
 
@@ -141,13 +133,7 @@ export default function Dashboard() {
             <div className="flex items-center gap-3">
               <h2 className="font-display text-2xl font-bold">Today's Mission</h2>
               {completionPct === 100 && (
-                <motion.span
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 1, repeat: Infinity }}
-                  className="text-2xl"
-                >
-                  🏆
-                </motion.span>
+                <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 1, repeat: Infinity }} className="text-2xl">🏆</motion.span>
               )}
             </div>
             <p className="text-muted-foreground text-sm">
@@ -155,7 +141,7 @@ export default function Dashboard() {
             </p>
           </motion.div>
 
-          {/* Quick Stats Row */}
+          {/* Quick Stats */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
             <DashboardCard icon={Heart} label="Readiness" value={`${readinessScore}%`} color="text-mavr-success" delay={0} />
             <DashboardCard icon={Flame} label="Streak" value={`${streak} days`} color="text-primary" delay={0.05} />
@@ -163,10 +149,25 @@ export default function Dashboard() {
             <DashboardCard icon={Award} label="Level" value={level} color="text-primary" delay={0.15} />
           </motion.div>
 
+          {/* AI Insights */}
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="mb-6">
+            <AiInsights
+              level={level}
+              goal={goal}
+              readiness={readinessScore}
+              streak={streak}
+              weight={profile.weight}
+              targetWeight={profile.targetWeight}
+              dietPref={profile.dietPreference}
+              todayWorkoutDone={!!todayCheckIn.workoutDone}
+              todayProteinHit={!!todayCheckIn.proteinHit}
+            />
+          </motion.div>
+
           {/* Progress Rings */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="mavr-card p-5 mb-6">
             <h3 className="font-display font-semibold text-sm mb-4 text-muted-foreground uppercase tracking-wider">Daily Progress</h3>
-            <div className="flex justify-around">
+            <div className="flex justify-around flex-wrap gap-4">
               <ProgressRing label="Calories" current={todayCheckIn.caloriesAligned ? calorieTarget : Math.round(calorieTarget * 0.4)} target={calorieTarget} unit="kcal" color="hsl(var(--primary))" icon={Flame} />
               <ProgressRing label="Protein" current={todayCheckIn.proteinHit ? proteinTarget : Math.round(proteinTarget * 0.5)} target={proteinTarget} unit="g" color="hsl(var(--mavr-warning))" icon={Target} />
               <ProgressRing label="Water" current={todayCheckIn.waterHit ? waterTarget : Math.round(waterTarget * 0.6 * 10) / 10} target={waterTarget} unit="L" color="hsl(38, 200%, 60%)" icon={Droplets} />
@@ -195,23 +196,23 @@ export default function Dashboard() {
 
           {/* Pro Athlete Section */}
           {isProMode && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.27 }} className="mb-6">
+            <motion.div id="pro-section" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.27 }} className="mb-6">
               <ProAthleteSection />
             </motion.div>
           )}
 
-          {/* Workout & Diet Charts */}
+          {/* Workout & Diet */}
           <div className="grid md:grid-cols-2 gap-4 mb-6">
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
+            <motion.div id="workout-section" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}>
               <QuickWorkout level={level} goal={goal} environment={profile.environment ?? 'gym'} />
             </motion.div>
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
+            <motion.div id="diet-section" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}>
               <QuickDiet calorieTarget={calorieTarget} proteinTarget={proteinTarget} dietPref={profile.dietPreference ?? 'non_veg'} budget={profile.budgetLevel ?? 'medium'} />
             </motion.div>
           </div>
 
           {/* Supplements */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.37 }} className="mb-6">
+          <motion.div id="supplements-section" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.37 }} className="mb-6">
             <SupplementsRecommendation
               goal={profile.goal ?? 'general_fitness'}
               dietPref={profile.dietPreference ?? 'non_veg'}
@@ -227,11 +228,11 @@ export default function Dashboard() {
           </motion.div>
 
           {/* Mobile Progression Tracker */}
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }} className="lg:hidden mavr-card p-5 mt-6">
+          <motion.div id="progress-section" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }} className="lg:hidden mavr-card p-5 mt-6">
             <ProgressionTracker />
           </motion.div>
 
-          {/* Body Metrics Snapshot */}
+          {/* Body Metrics */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mavr-card p-5 mt-6">
             <h3 className="font-display font-semibold text-sm mb-3 text-muted-foreground uppercase tracking-wider">Body Snapshot</h3>
             <div className="grid grid-cols-3 gap-4 text-center">
