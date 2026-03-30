@@ -77,7 +77,7 @@ export default function Dashboard() {
             Today's Mission
           </h2>
           <p className="text-muted-foreground text-sm">
-            {completionPct === 100 ? '🏆 All targets hit. You're a machine.' : `${completed}/${totalChecks} targets completed. Keep pushing.`}
+            {completionPct === 100 ? '🏆 All targets hit. Beast mode.' : `${completed}/${totalChecks} targets completed. Keep pushing.`}
           </p>
         </motion.div>
 
