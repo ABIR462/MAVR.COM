@@ -2,7 +2,10 @@ import { useOnboardingStore } from '@/store/onboarding';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-const avatarStyles = ['🔥 Blaze', '⚡ Bolt', '🦁 Beast', '🎯 Precision', '💎 Diamond', '🏆 Champion'];
+const avatarStyles = [
+  '🔥 Blaze', '⚡ Bolt', '🦁 Beast', '🎯 Precision', '💎 Diamond', '🏆 Champion',
+  '🐺 Alpha', '🦅 Eagle', '🐉 Dragon', '⚔️ Warrior', '🛡️ Titan', '🌊 Tsunami',
+];
 
 export default function Step8Profile() {
   const { data, updateData } = useOnboardingStore();
@@ -17,9 +20,9 @@ export default function Step8Profile() {
           <Label className="text-xs uppercase tracking-wider text-muted-foreground">Avatar Style</Label>
           <div className="grid grid-cols-3 gap-3 mt-2">
             {avatarStyles.map((a) => (
-              <button key={a} onClick={() => updateData({ avatarStyle: a })} className={`p-4 rounded-lg border text-center transition-all ${data.avatarStyle === a ? 'border-primary bg-primary/10 mavr-glow-sm' : 'border-border bg-secondary hover:border-primary/30'}`}>
+              <button key={a} onClick={() => updateData({ avatarStyle: a })} className={`p-3 rounded-lg border text-center transition-all ${data.avatarStyle === a ? 'border-primary bg-primary/10 mavr-glow-sm' : 'border-border bg-secondary hover:border-primary/30'}`}>
                 <span className="text-2xl block mb-1">{a.split(' ')[0]}</span>
-                <span className={`font-display text-xs ${data.avatarStyle === a ? 'text-primary' : 'text-muted-foreground'}`}>{a.split(' ')[1]}</span>
+                <span className={`font-display text-[10px] ${data.avatarStyle === a ? 'text-primary' : 'text-muted-foreground'}`}>{a.split(' ')[1]}</span>
               </button>
             ))}
           </div>

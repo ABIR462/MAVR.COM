@@ -1,3 +1,4 @@
+import { useState, useRef, useEffect } from 'react';
 import { useOnboardingStore } from '@/store/onboarding';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -18,12 +19,39 @@ const envOptions: { value: TrainingEnvironment; label: string }[] = [
 
 const dayOptions = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
+const weakMuscleOptions = ['Chest', 'Back', 'Shoulders', 'Arms', 'Legs', 'Core', 'Calves', 'Glutes', 'Hamstrings', 'Forearms'];
+const equipmentOptions = ['Barbell', 'Dumbbells', 'Resistance Bands', 'Pull-up Bar', 'Cables', 'Machines', 'Kettlebell', 'TRX', 'None'];
+
 export default function Step4Training() {
   const { data, updateData } = useOnboardingStore();
+  const [showWeakDropdown, setShowWeakDropdown] = useState(false);
+  const [showEquipDropdown, setShowEquipDropdown] = useState(false);
+  const weakRef = useRef<HTMLDivElement>(null);
+  const equipRef = useRef<HTMLDivElement>(null);
+
   const toggleDay = (d: string) => {
     const current = data.preferredDays ?? [];
     updateData({ preferredDays: current.includes(d) ? current.filter((x) => x !== d) : [...current, d] });
   };
+
+  const toggleWeak = (m: string) => {
+    const current = data.weakMuscles ?? [];
+    updateData({ weakMuscles: current.includes(m) ? current.filter(x => x !== m) : [...current, m] });
+  };
+
+  const toggleEquip = (e: string) => {
+    const current = data.equipment ?? [];
+    updateData({ equipment: current.includes(e) ? current.filter(x => x !== e) : [...current, e] });
+  };
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (weakRef.current && !weakRef.current.contains(e.target as Node)) setShowWeakDropdown(false);
+      if (equipRef.current && !equipRef.current.contains(e.target as Node)) setShowEquipDropdown(false);
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
 
   return (
     <div className="space-y-6">
@@ -68,6 +96,52 @@ export default function Step4Training() {
               <button key={e.value} onClick={() => updateData({ environment: e.value })} className={`py-2 rounded-lg text-sm font-display border transition-all ${data.environment === e.value ? 'border-primary bg-primary/10 text-primary' : 'border-border bg-secondary text-muted-foreground'}`}>{e.label}</button>
             ))}
           </div>
+        </div>
+
+        {/* Equipment dropdown */}
+        <div className="relative" ref={equipRef}>
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Available Equipment</Label>
+          <button
+            onClick={() => setShowEquipDropdown(!showEquipDropdown)}
+            className="w-full text-left mt-1 px-3 py-2 rounded-md bg-secondary border border-border text-sm text-muted-foreground"
+          >
+            {(data.equipment ?? []).length > 0 ? (data.equipment ?? []).join(', ') : 'Select equipment...'}
+          </button>
+          {showEquipDropdown && (
+            <div className="absolute z-50 top-full mt-1 w-full bg-card border border-border rounded-lg shadow-lg max-h-40 overflow-y-auto">
+              {equipmentOptions.map(e => (
+                <button key={e} onClick={() => toggleEquip(e)} className={`w-full text-left px-3 py-2 text-sm transition-colors flex items-center gap-2 ${(data.equipment ?? []).includes(e) ? 'bg-primary/10 text-primary' : 'hover:bg-secondary/50'}`}>
+                  <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${(data.equipment ?? []).includes(e) ? 'bg-primary border-primary text-primary-foreground' : 'border-border'}`}>
+                    {(data.equipment ?? []).includes(e) && '✓'}
+                  </span>
+                  {e}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Weak muscles dropdown */}
+        <div className="relative" ref={weakRef}>
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">Weak Muscle Groups</Label>
+          <button
+            onClick={() => setShowWeakDropdown(!showWeakDropdown)}
+            className="w-full text-left mt-1 px-3 py-2 rounded-md bg-secondary border border-border text-sm text-muted-foreground"
+          >
+            {(data.weakMuscles ?? []).length > 0 ? (data.weakMuscles ?? []).join(', ') : 'Select weak areas...'}
+          </button>
+          {showWeakDropdown && (
+            <div className="absolute z-50 top-full mt-1 w-full bg-card border border-border rounded-lg shadow-lg max-h-40 overflow-y-auto">
+              {weakMuscleOptions.map(m => (
+                <button key={m} onClick={() => toggleWeak(m)} className={`w-full text-left px-3 py-2 text-sm transition-colors flex items-center gap-2 ${(data.weakMuscles ?? []).includes(m) ? 'bg-primary/10 text-primary' : 'hover:bg-secondary/50'}`}>
+                  <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center text-[10px] ${(data.weakMuscles ?? []).includes(m) ? 'bg-primary border-primary text-primary-foreground' : 'border-border'}`}>
+                    {(data.weakMuscles ?? []).includes(m) && '✓'}
+                  </span>
+                  {m}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </div>
